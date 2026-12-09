@@ -1,0 +1,42 @@
+### Health check
+GET http://localhost:5000/
+
+### CREATE - create a task (201 Created)
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete CSE 230 Week 7 assignment",
+  "description": "Build and test the To-Do REST API",
+  "isCompleted": false,
+  "dueDate": "2026-12-15T12:00:00.000Z"
+}
+
+### CREATE validation - missing title (400 Bad Request)
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+  "description": "This request should fail because title is missing"
+}
+
+### READ ALL (200 OK)
+GET http://localhost:5000/api/tasks
+
+### READ ALL - completed tasks only (200 OK)
+GET http://localhost:5000/api/tasks?completed=true
+
+### READ INDIVIDUAL (replace TASK_ID with a real ID)
+GET http://localhost:5000/api/tasks/TASK_ID
+
+### UPDATE - replace TASK_ID with a real ID (200 OK)
+PATCH http://localhost:5000/api/tasks/TASK_ID
+Content-Type: application/json
+
+{
+  "isCompleted": true,
+  "description": "Updated task description"
+}
+
+### DELETE - replace TASK_ID with a real ID (200 OK)
+DELETE http://localhost:5000/api/tasks/TASK_ID
